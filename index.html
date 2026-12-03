@@ -1,0 +1,1935 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>熊野古道・中邊路全踏破 7天6夜健行手冊（高雄出發版）</title>
+  <style>
+    :root {
+      --forest: #1f3a2e;
+      --forest-mid: #2f5241;
+      --forest-light: #e6efe9;
+      --vermilion: #b83b2a;
+      --vermilion-soft: #f9ebe8;
+      --gold: #9a7432;
+      --gold-soft: #f8f2e4;
+      --washi: #f7f4ec;
+      --card-bg: rgba(255, 253, 248, 0.88);
+      --card-border: rgba(31, 58, 46, 0.14);
+      --ink: #222624;
+      --ink-muted: #545d58;
+      --shadow: 0 8px 28px rgba(24, 38, 30, 0.08);
+      --radius: 14px;
+      --bg-opacity: 0.18;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--ink);
+      background-color: var(--washi);
+      line-height: 1.72;
+      min-height: 100vh;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .serif {
+      font-family: "Noto Serif TC", "Songti TC", "PMingLiU", Georgia, serif;
+    }
+
+    /* Translucent Kumano Kodo Classic Background Layer */
+    #kumano-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      pointer-events: none;
+      opacity: var(--bg-opacity);
+      background-size: cover;
+      background-position: center center;
+      background-repeat: no-repeat;
+      transition: opacity 0.25s ease;
+    }
+
+    #kumano-bg svg {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Subtle warm washi paper grain overlay for crisp readability */
+    .washi-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(247, 244, 236, 0.55), transparent 60%),
+        radial-gradient(circle at 80% 80%, rgba(230, 239, 233, 0.45), transparent 60%),
+        linear-gradient(180deg, rgba(247, 244, 236, 0.42) 0%, rgba(247, 244, 236, 0.62) 100%);
+    }
+
+    /* Hero Header */
+    .hero {
+      position: relative;
+      background: linear-gradient(135deg, rgba(22, 43, 34, 0.92) 0%, rgba(36, 65, 51, 0.86) 55%, rgba(92, 42, 34, 0.84) 100%);
+      color: #fdfbf6;
+      padding: 3.4rem 1.5rem 2.8rem;
+      text-align: center;
+      border-bottom: 4px solid var(--gold);
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      opacity: 0.14;
+      background-image: radial-gradient(rgba(255,255,255,0.6) 1px, transparent 1px);
+      background-size: 24px 24px;
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-kicker {
+      display: inline-block;
+      font-size: 0.84rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: #e9d7a7;
+      border: 1px solid rgba(233, 215, 167, 0.45);
+      padding: 0.28rem 0.95rem;
+      border-radius: 999px;
+      margin-bottom: 1rem;
+      background: rgba(0, 0, 0, 0.18);
+    }
+
+    .hero h1 {
+      font-size: clamp(1.85rem, 4vw, 2.9rem);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      margin-bottom: 0.65rem;
+      text-shadow: 0 2px 12px rgba(0,0,0,0.35);
+    }
+
+    .hero-sub {
+      font-size: 1.05rem;
+      color: rgba(253, 251, 246, 0.9);
+      max-width: 720px;
+      margin: 0 auto 1.6rem;
+    }
+
+    .hero-stats {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.85rem;
+    }
+
+    .stat-pill {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      backdrop-filter: blur(6px);
+      padding: 0.55rem 1.15rem;
+      border-radius: 10px;
+      min-width: 138px;
+    }
+
+    .stat-pill strong {
+      display: block;
+      font-size: 1.15rem;
+      color: #f6e6b8;
+    }
+
+    .stat-pill span {
+      font-size: 0.8rem;
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    /* Sticky Top Navigation & Toolbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(247, 244, 236, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--card-border);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+    }
+
+    .nav-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0.6rem 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--forest);
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 0.36rem 0.72rem;
+      border-radius: 8px;
+      transition: all 0.18s ease;
+    }
+
+    .nav-links a:hover {
+      background: var(--forest);
+      color: #fff;
+    }
+
+    .nav-tools {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .tool-btn {
+      background: #fff;
+      border: 1px solid var(--card-border);
+      color: var(--forest);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.35rem 0.72rem;
+      border-radius: 8px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      transition: all 0.18s ease;
+    }
+
+    .tool-btn:hover {
+      background: var(--forest-light);
+      border-color: var(--forest);
+    }
+
+    .opacity-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      background: #fff;
+      border: 1px solid var(--card-border);
+      padding: 0.25rem 0.6rem;
+      border-radius: 8px;
+    }
+
+    .opacity-wrap input[type="range"] {
+      width: 68px;
+      accent-color: var(--forest);
+      cursor: pointer;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 2rem 1.2rem 4rem;
+    }
+
+    section {
+      margin-bottom: 3rem;
+      scroll-margin-top: 76px;
+    }
+
+    .sec-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-bottom: 1.25rem;
+      padding-bottom: 0.55rem;
+      border-bottom: 2px solid var(--forest);
+    }
+
+    .sec-header h2 {
+      font-size: 1.55rem;
+      color: var(--forest);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .sec-tag {
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+      font-weight: 500;
+    }
+
+    /* Card Base */
+    .card {
+      background: var(--card-bg);
+      backdrop-filter: blur(6px);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 1.35rem 1.5rem;
+      box-shadow: var(--shadow);
+      margin-bottom: 1.15rem;
+    }
+
+    /* Highlight Banner */
+    .highlight-box {
+      background: linear-gradient(90deg, rgba(31, 58, 46, 0.08), rgba(154, 116, 50, 0.08));
+      border-left: 4px solid var(--vermilion);
+      border-radius: 0 var(--radius) var(--radius) 0;
+      padding: 1.1rem 1.35rem;
+      margin-bottom: 1.4rem;
+    }
+
+    .highlight-box h3 {
+      font-size: 1.05rem;
+      color: var(--vermilion);
+      margin-bottom: 0.4rem;
+    }
+
+    .highlight-box ul {
+      padding-left: 1.2rem;
+      font-size: 0.93rem;
+    }
+
+    .highlight-box li {
+      margin-bottom: 0.3rem;
+    }
+
+    /* Day Filter Tabs */
+    .day-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .day-tab {
+      border: 1px solid var(--card-border);
+      background: rgba(255, 255, 255, 0.85);
+      color: var(--forest);
+      padding: 0.45rem 0.95rem;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .day-tab:hover {
+      background: var(--forest-light);
+    }
+
+    .day-tab.active {
+      background: var(--forest);
+      color: #fff;
+      border-color: var(--forest);
+      box-shadow: 0 3px 10px rgba(31, 58, 46, 0.25);
+    }
+
+    /* Day Card */
+    .day-card {
+      background: var(--card-bg);
+      backdrop-filter: blur(6px);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      margin-bottom: 1.35rem;
+      overflow: hidden;
+    }
+
+    .day-card-head {
+      background: linear-gradient(90deg, rgba(31, 58, 46, 0.94), rgba(47, 82, 65, 0.9));
+      color: #fdfbf6;
+      padding: 1rem 1.4rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.8rem;
+    }
+
+    .day-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .day-badge {
+      background: var(--vermilion);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 0.25rem 0.7rem;
+      border-radius: 6px;
+      letter-spacing: 0.06em;
+    }
+
+    .day-card-head h3 {
+      font-size: 1.2rem;
+      letter-spacing: 0.03em;
+    }
+
+    .day-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      font-size: 0.8rem;
+    }
+
+    .meta-chip {
+      background: rgba(255, 255, 255, 0.16);
+      padding: 0.22rem 0.62rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+    }
+
+    .day-card-body {
+      padding: 1.3rem 1.45rem;
+    }
+
+    .day-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 1.2rem;
+    }
+
+    @media (max-width: 780px) {
+      .day-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .info-block {
+      margin-bottom: 0.95rem;
+    }
+
+    .info-block h4 {
+      font-size: 0.92rem;
+      color: var(--forest);
+      margin-bottom: 0.35rem;
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .info-block p, .info-block li {
+      font-size: 0.92rem;
+      color: var(--ink);
+    }
+
+    .info-block ul, .info-block ol {
+      padding-left: 1.25rem;
+    }
+
+    .info-block li {
+      margin-bottom: 0.25rem;
+    }
+
+    .map-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: var(--vermilion);
+      color: #fff;
+      text-decoration: none;
+      font-size: 0.86rem;
+      font-weight: 600;
+      padding: 0.45rem 0.95rem;
+      border-radius: 8px;
+      margin-top: 0.35rem;
+      transition: background 0.18s ease, transform 0.15s ease;
+    }
+
+    .map-btn:hover {
+      background: #982e20;
+      transform: translateY(-1px);
+    }
+
+    .stamp-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 0.35rem;
+    }
+
+    .stamp-pill {
+      background: var(--gold-soft);
+      border: 1px solid rgba(154, 116, 50, 0.35);
+      color: #6b4e1b;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 0.2rem 0.58rem;
+      border-radius: 6px;
+    }
+
+    .stamp-pill.dual {
+      background: var(--vermilion-soft);
+      border-color: rgba(184, 59, 42, 0.35);
+      color: #8c2618;
+    }
+
+    .tip-note {
+      background: rgba(248, 242, 228, 0.85);
+      border-left: 3px solid var(--gold);
+      padding: 0.72rem 0.95rem;
+      border-radius: 0 8px 8px 0;
+      font-size: 0.88rem;
+      margin-top: 0.6rem;
+    }
+
+    .tip-note.warn {
+      background: rgba(249, 235, 232, 0.9);
+      border-left-color: var(--vermilion);
+    }
+
+    /* Interactive 41-Stamp Tracker */
+    .progress-bar-wrap {
+      background: rgba(31, 58, 46, 0.12);
+      border-radius: 999px;
+      height: 12px;
+      overflow: hidden;
+      margin: 0.5rem 0 1rem;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--forest), var(--vermilion));
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+
+    .stamp-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+      gap: 0.55rem;
+    }
+
+    .stamp-item {
+      border: 1px dashed rgba(154, 116, 50, 0.55);
+      background: rgba(255, 255, 255, 0.78);
+      border-radius: 10px;
+      padding: 0.55rem 0.7rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      transition: all 0.15s ease;
+      user-select: none;
+    }
+
+    .stamp-item:hover {
+      border-color: var(--vermilion);
+      transform: translateY(-1px);
+    }
+
+    .stamp-item.stamped {
+      background: var(--vermilion-soft);
+      border: 1px solid var(--vermilion);
+    }
+
+    .stamp-num {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 1.5px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.82rem;
+      color: var(--gold);
+      flex-shrink: 0;
+    }
+
+    .stamp-item.stamped .stamp-num {
+      background: var(--vermilion);
+      border-color: var(--vermilion);
+      color: #fff;
+    }
+
+    .stamp-info {
+      font-size: 0.82rem;
+      line-height: 1.3;
+    }
+
+    .stamp-info strong {
+      display: block;
+      color: var(--ink);
+    }
+
+    .stamp-info span {
+      font-size: 0.74rem;
+      color: var(--ink-muted);
+    }
+
+    /* Tips Grid */
+    .cards-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 1.05rem;
+    }
+
+    .cards-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+    }
+
+    .tip-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 1.15rem 1.25rem;
+      box-shadow: var(--shadow);
+    }
+
+    .tip-card h3 {
+      font-size: 1.04rem;
+      color: var(--forest);
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .tip-card ul {
+      padding-left: 1.15rem;
+      font-size: 0.9rem;
+    }
+
+    .tip-card li {
+      margin-bottom: 0.32rem;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: var(--radius);
+      border: 1px solid var(--card-border);
+      background: var(--card-bg);
+      box-shadow: var(--shadow);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    th {
+      background: var(--forest);
+      color: #fdfbf6;
+      text-align: left;
+      padding: 0.78rem 0.9rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 0.75rem 0.9rem;
+      border-bottom: 1px solid rgba(31, 58, 46, 0.1);
+      vertical-align: top;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tbody tr:nth-child(even) {
+      background: rgba(230, 239, 233, 0.28);
+    }
+
+    .badge-stars {
+      color: #c2871e;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .tag-pill {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 0.14rem 0.5rem;
+      border-radius: 999px;
+      background: var(--forest-light);
+      color: var(--forest);
+      margin-right: 0.25rem;
+    }
+
+    .tag-pill.red {
+      background: var(--vermilion-soft);
+      color: var(--vermilion);
+    }
+
+    /* Interactive Gear Checklist */
+    .gear-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+    }
+
+    .gear-cat {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 1.05rem 1.2rem;
+      box-shadow: var(--shadow);
+    }
+
+    .gear-cat h3 {
+      font-size: 1rem;
+      color: var(--forest);
+      margin-bottom: 0.65rem;
+      padding-bottom: 0.35rem;
+      border-bottom: 1px solid var(--card-border);
+    }
+
+    .gear-list {
+      list-style: none;
+    }
+
+    .gear-list li {
+      margin-bottom: 0.38rem;
+    }
+
+    .gear-list label {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.55rem;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .gear-list input[type="checkbox"] {
+      margin-top: 0.28rem;
+      width: 16px;
+      height: 16px;
+      accent-color: var(--forest);
+      flex-shrink: 0;
+    }
+
+    .gear-list input:checked + span {
+      text-decoration: line-through;
+      color: var(--ink-muted);
+    }
+
+    /* Resource Links */
+    .link-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 1.1rem 1.2rem;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .link-card h3 {
+      font-size: 1rem;
+      color: var(--forest);
+      margin-bottom: 0.5rem;
+    }
+
+    .link-list {
+      list-style: none;
+    }
+
+    .link-list li {
+      margin-bottom: 0.5rem;
+      font-size: 0.89rem;
+    }
+
+    .link-list a {
+      color: var(--vermilion);
+      font-weight: 600;
+      text-decoration: none;
+      border-bottom: 1px dashed rgba(184, 59, 42, 0.4);
+    }
+
+    .link-list a:hover {
+      border-bottom-style: solid;
+      color: var(--forest);
+    }
+
+    .link-desc {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem 1rem 3rem;
+      color: var(--ink-muted);
+      font-size: 0.85rem;
+      border-top: 1px solid var(--card-border);
+      background: rgba(247, 244, 236, 0.8);
+    }
+
+    /* Print Styles */
+    @media print {
+      .navbar, .day-tabs, .tool-btn, .opacity-wrap {
+        display: none !important;
+      }
+      body {
+        background: #fff;
+      }
+      .day-card {
+        display: block !important;
+        break-inside: avoid;
+        box-shadow: none;
+      }
+      .card, .tip-card, .gear-cat, .link-card {
+        break-inside: avoid;
+        box-shadow: none;
+      }
+      #kumano-bg {
+        opacity: 0.12 !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Classic Kumano Kodo Translucent Background (Daimonzaka Cedar Forest + Nachi Pagoda & Falls Artwork + Custom Photo Support) -->
+  <div id="kumano-bg" aria-hidden="true">
+    <svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#c9d9cf"/>
+          <stop offset="45%" stop-color="#dfe6dc"/>
+          <stop offset="100%" stop-color="#e8e2d0"/>
+        </linearGradient>
+        <linearGradient id="sunBeam" x1="0.2" y1="0" x2="0.7" y2="1">
+          <stop offset="0%" stop-color="#fff4d2" stop-opacity="0.75"/>
+          <stop offset="100%" stop-color="#fff4d2" stop-opacity="0"/>
+        </linearGradient>
+        <linearGradient id="mtFar" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#607b6d"/>
+          <stop offset="100%" stop-color="#90a697"/>
+        </linearGradient>
+        <linearGradient id="mtMid" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#355544"/>
+          <stop offset="100%" stop-color="#5c7865"/>
+        </linearGradient>
+        <linearGradient id="stoneGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#8b8f82"/>
+          <stop offset="100%" stop-color="#565e52"/>
+        </linearGradient>
+        <linearGradient id="fallsGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#ffffff" stop-opacity="0.92"/>
+          <stop offset="100%" stop-color="#d4e6ea" stop-opacity="0.5"/>
+        </linearGradient>
+        <filter id="mistBlur" x="-10%" y="-10%" width="120%" height="120%">
+          <feGaussianBlur stdDeviation="22"/>
+        </filter>
+      </defs>
+
+      <!-- Atmospheric Sky -->
+      <rect width="1600" height="1000" fill="url(#skyGrad)"/>
+
+      <!-- Distant Kii Mountains -->
+      <path d="M0,480 Q240,260 520,390 T1060,330 T1600,420 L1600,1000 L0,1000 Z" fill="url(#mtFar)" opacity="0.75"/>
+      <!-- Nachi Waterfall in distance -->
+      <path d="M1265,375 C1272,460 1278,560 1285,680 L1255,680 C1256,560 1258,460 1256,375 Z" fill="url(#fallsGrad)"/>
+      <ellipse cx="1270" cy="680" rx="55" ry="20" fill="#ffffff" opacity="0.65" filter="url(#mistBlur)"/>
+
+      <!-- Midground Mountain Ridges -->
+      <path d="M0,580 Q320,380 680,520 T1240,470 T1600,560 L1600,1000 L0,1000 Z" fill="url(#mtMid)" opacity="0.88"/>
+
+      <!-- Seiganto-ji Three-Story Vermilion Pagoda Silhouette (Right Midground) -->
+      <g transform="translate(1055, 385) scale(0.95)" opacity="0.85">
+        <rect x="46" y="0" width="8" height="44" fill="#6e281d"/>
+        <polygon points="10,48 50,24 90,48" fill="#8b3123"/>
+        <rect x="26" y="48" width="48" height="28" fill="#b83b2a"/>
+        <polygon points="0,80 50,58 100,80" fill="#7d2b1f"/>
+        <rect x="22" y="80" width="56" height="30" fill="#b83b2a"/>
+        <polygon points="-10,116 50,92 110,116" fill="#6e251a"/>
+        <rect x="18" y="116" width="64" height="36" fill="#a83525"/>
+        <rect x="10" y="152" width="80" height="14" fill="#433c36"/>
+      </g>
+
+      <!-- Morning Mist Layers -->
+      <ellipse cx="500" cy="540" rx="520" ry="95" fill="#f7f4ec" opacity="0.55" filter="url(#mistBlur)"/>
+      <ellipse cx="1150" cy="610" rx="480" ry="85" fill="#f7f4ec" opacity="0.5" filter="url(#mistBlur)"/>
+
+      <!-- Golden Sunbeams Filtering Through Cedar Forest -->
+      <polygon points="360,0 590,0 980,1000 580,1000" fill="url(#sunBeam)"/>
+      <polygon points="680,0 840,0 1240,1000 960,1000" fill="url(#sunBeam)" opacity="0.6"/>
+
+      <!-- Daimonzaka Ancient Cedar Trunks (Left & Right Framing) -->
+      <g fill="#22382c">
+        <path d="M40,0 L125,0 L155,1000 L15,1000 Z" opacity="0.92"/>
+        <path d="M195,0 L258,0 L282,1000 L180,1000 Z" opacity="0.78"/>
+        <path d="M340,0 L382,0 L402,1000 L330,1000 Z" opacity="0.55"/>
+        <path d="M1395,0 L1470,0 L1505,1000 L1370,1000 Z" opacity="0.88"/>
+        <path d="M1260,0 L1312,0 L1335,1000 L1245,1000 Z" opacity="0.62"/>
+      </g>
+
+      <!-- Cedar Foliage Canopy -->
+      <g fill="#1d3528" opacity="0.72">
+        <circle cx="120" cy="80" r="190"/>
+        <circle cx="320" cy="40" r="160"/>
+        <circle cx="1450" cy="90" r="210"/>
+        <circle cx="1220" cy="30" r="150"/>
+      </g>
+
+      <!-- Daimonzaka Moss-Covered Stone Staircase Winding Upward -->
+      <path d="M420,1000 Q590,820 715,720 T845,565 L915,565 Q870,715 960,835 T1145,1000 Z" fill="url(#stoneGrad)" opacity="0.85"/>
+      <!-- Stone Steps Lines -->
+      <g stroke="#2a382e" stroke-width="3" opacity="0.45">
+        <line x1="470" y1="955" x2="1080" y2="955"/>
+        <line x1="515" y1="910" x2="1025" y2="910"/>
+        <line x1="560" y1="865" x2="980" y2="865"/>
+        <line x1="605" y1="820" x2="945" y2="820"/>
+        <line x1="645" y1="775" x2="920" y2="775"/>
+        <line x1="685" y1="730" x2="905" y2="730"/>
+        <line x1="725" y1="685" x2="895" y2="685"/>
+        <line x1="760" y1="645" x2="890" y2="645"/>
+        <line x1="795" y1="610" x2="890" y2="610"/>
+      </g>
+
+      <!-- Subtle Moss Accents Along Steps -->
+      <g fill="#4d6f49" opacity="0.55">
+        <ellipse cx="485" cy="940" rx="60" ry="18"/>
+        <ellipse cx="1030" cy="925" rx="70" ry="20"/>
+        <ellipse cx="595" cy="835" rx="45" ry="14"/>
+        <ellipse cx="940" cy="805" rx="50" ry="16"/>
+      </g>
+    </svg>
+  </div>
+  <div class="washi-overlay" aria-hidden="true"></div>
+
+  <!-- Hidden file input for custom background photo -->
+  <input type="file" id="bgFileInput" accept="image/*" style="display:none;" />
+
+  <!-- Hero Section -->
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="hero-kicker">WORLD HERITAGE PILGRIMAGE • KUMANO KODO NAKAHECHI</div>
+      <h1>熊野古道・中邊路全踏破 健行手冊</h1>
+      <p class="hero-sub">
+        高雄小港早班直飛關西 × Day 1 直達紀伊田邊 × 7 天 6 夜完整攻略<br/>
+        收錄 1–41 號押印所全路線、Google Maps 導覽、住宿交通、互動集章卡與裝備清單
+      </p>
+      <div class="hero-stats">
+        <div class="stat-pill"><strong>7 天 6 夜</strong><span>高雄出發優化版</span></div>
+        <div class="stat-pill"><strong>約 100 公里</strong><span>中邊路全踏破</span></div>
+        <div class="stat-pill"><strong>41 枚印章</strong><span>含雙朝聖核心段</span></div>
+        <div class="stat-pill"><strong>5 間精選宿</strong><span>城鎮＋溫泉＋山村</span></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Sticky Navigation -->
+  <nav class="navbar">
+    <div class="nav-inner">
+      <div class="nav-links">
+        <a href="#itinerary">🗺️ 每日行程</a>
+        <a href="#stamps">💮 41 號集章卡</a>
+        <a href="#tips">⚠️ 重點提示</a>
+        <a href="#seasons">🍂 適合季節</a>
+        <a href="#stays">🏠 住宿總覽</a>
+        <a href="#transport">🚆 交通攻略</a>
+        <a href="#gear">🎒 裝備清單</a>
+        <a href="#links">🔗 實用網站</a>
+      </div>
+      <div class="nav-tools">
+        <div class="opacity-wrap" title="調整背景底圖透明度">
+          <span>底圖</span>
+          <input type="range" id="opacitySlider" min="5" max="45" value="18" />
+        </div>
+        <button class="tool-btn" id="uploadBgBtn" title="可匯入您喜歡的熊野古道實景照片作為透明底圖">🖼️ 更換背景照</button>
+        <button class="tool-btn" onclick="window.print()">🖨️ 列印 / PDF</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+
+    <!-- SECTION 1: ITINERARY -->
+    <section id="itinerary">
+      <div class="sec-header">
+        <h2>🗺️ 7 天 6 夜每日行程與地圖導覽</h2>
+        <span class="sec-tag">依高雄小港出發調整，Day 1 即入住紀伊田邊</span>
+      </div>
+
+      <div class="highlight-box">
+        <h3>🔄 行程修正亮點（相較原影片時間軸）</h3>
+        <ul>
+          <li><strong>Day 1 交通＋裝備整備日</strong>：改搭高雄早班直飛關西機場（如虎航 IT284、長榮 BR182 或亞航 AK170），下午轉 JR 特急黑潮號傍晚前即輕鬆入住 <strong>Hotel Kii Tanabe</strong>，徹底免去深夜抵日與隔天趕車的疲憊。</li>
+          <li><strong>提前買齊手冊與登山杖</strong>：Day 1 傍晚即可在飯店櫃檯購買「中邊路押印帳（100円）」、領取免費「雙朝聖護照」，並趁 19:00 打烊前至 <strong>Tuboi Sports</strong> 挑好折疊登山杖（週一公休）。</li>
+          <li><strong>Day 2 ～ Day 7 從容順移</strong>：原 Day 1～6 順移為 Day 2～7，Day 2 一早即可搭早班巴士出發收 1–3 號章，時間充裕到晴天時能順手把 5 號章（不寝王子）一併拿下！</li>
+        </ul>
+      </div>
+
+      <div class="day-tabs" id="dayTabs">
+        <button class="day-tab active" data-day="all">全部 7 天展開</button>
+        <button class="day-tab" data-day="1">Day 1 紀伊田邊</button>
+        <button class="day-tab" data-day="2">Day 2 前段1-3章</button>
+        <button class="day-tab" data-day="3">Day 3 滝尻→近露</button>
+        <button class="day-tab" data-day="4">Day 4 近露→本宮</button>
+        <button class="day-tab" data-day="5">Day 5 小雲取越</button>
+        <button class="day-tab" data-day="6">Day 6 大雲取越</button>
+        <button class="day-tab" data-day="7">Day 7 新宮完登</button>
+      </div>
+
+      <!-- DAY 1 -->
+      <article class="day-card" data-day-card="1">
+        <div class="day-card-head">
+          <div class="day-title-wrap">
+            <span class="day-badge">DAY 1</span>
+            <h3>高雄小港 → 關西機場 → 紀伊田邊（交通＋整備日）</h3>
+          </div>
+          <div class="day-meta">
+            <span class="meta-chip">✈️ 交通整備</span>
+            <span class="meta-chip">🚆 JR 約 2 小時</span>
+            <span class="meta-chip">🏠 Hotel Kii Tanabe</span>
+          </div>
+        </div>
+        <div class="day-card-body">
+          <div class="day-grid">
+            <div>
+              <div class="info-block">
+                <h4>🚆 移動與整備流程</h4>
+                <ol>
+                  <li>從<strong>高雄小港機場</strong>搭乘早班直飛航班前往大阪關西國際機場（KIX）。</li>
+                  <li>入境後至 JR 綠色售票機領取線上預訂的車票（含特急指定席）。</li>
+                  <li>搭乘 <strong>JR 關空快速</strong>（一般車免劃位）至<strong>日根野站</strong>，轉乘 <strong>JR 特急黑潮號（Kuroshio，全車指定席）</strong>直達紀伊田邊車站。</li>
+                  <li>步行約 7 分鐘入住 <strong>Hotel Kii Tanabe</strong>，直接在飯店櫃檯購買中邊路押印帳（100円）與領取雙朝聖護照。</li>
+                  <li>19:00 前步行至 <strong>Tuboi Sports</strong> 採買可收納入行李箱的折疊登山杖（週一公休），並於車站旁 7-Eleven 採買隔日行動糧。</li>
+                </ol>
+                <a class="map-btn" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/%E6%97%A5%E6%9C%AC,+%E5%A4%A7%E9%98%AA%E5%BA%9C%E6%B3%89%E4%BD%90%E9%87%8E%E5%B8%82%E6%B3%89%E5%B7%9E%E7%A9%BA%E6%B8%AF%E5%8C%971%E7%95%AA%E5%9C%B0,+%E9%97%9C%E8%A5%BF%E5%9C%8B%E9%9A%9B%E6%A9%9F%E5%A0%B4/Hotel+Kii+Tanabe,+%EF%BC%92%E4%B8%81%E7%9B%AE-%EF%BC%97-16+%E9%AB%98%E9%9B%84,+%E7%94%B0%E8%BE%BA%E5%B8%82+%E5%92%8C%E6%AD%8C%E5%B1%B1%E7%9C%8C,+Japan/data=!4m14!4m13!1m5!1m1!19sChIJ9_rNIxO5AGARiI-QjZ-ncfE!2m2!1d135.23660189999998!2d34.431999399999995!1m5!1m1!19sChIJCabEy8WnB2ARgLPdNUKwzh8!2m2!1d135.38202809999999!2d33.735573699999996!3e3?entry=gemini&utm_source=gemini&utm_campaign=gem-default">📍 開啟 Day 1 Google Maps 交通路線</a>
+              </div>
+            </div>
+            <div>
+              <div class="info-block">
+                <h4>🏠 住宿與餐飲補給</h4>
+                <ul>
+                  <li><strong>住宿</strong>：Hotel Kii Tanabe（近車站、附浴缸，連住兩晚超方便）。</li>
+                  <li><strong>補給</strong>：車站周邊 7-Eleven、超商與超市資源最豐富，務必備齊未來幾天的鹽錠、能量棒與偏好餐食。</li>
+                  <li><strong>周邊餐飲</strong>：車站周邊有「ふみきり食堂」、「いけ口」及多間食堂（若有素食需求，紀伊田邊市區採買選擇最充足）。</li>
+                </ul>
+              </div>
+              <div class="tip-note">
+                💡 <strong>小提醒</strong>：黑潮號全車指定席，務必提前於 JR West 官網劃位；若想賞海景可選右側（往白濱方向為靠海側）。
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- DAY 2 -->
+      <article class="day-card" data-day-card="2">
+        <div class="day-card-head">
+          <div class="day-title-wrap">
+            <span class="day-badge">DAY 2</span>
+            <h3>蒐集前段 1–3 號章（＋視天候先攻 4、5 號章）</h3>
+          </div>
+          <div class="day-meta">
+            <span class="meta-chip">🥾 約 16–20 km</span>
+            <span class="meta-chip">⏱️ 5–6 小時（輕裝）</span>
+            <span class="meta-chip">🏠 續住 Hotel Kii Tanabe</span>
+          </div>
+        </div>
+        <div class="day-card-body">
+          <div class="day-grid">
+            <div>
+              <div class="info-block">
+                <h4>🥾 行走與公車路線</h4>
+                <ol>
+                  <li>一早於<strong>紀伊田邊車站 2 號月台</strong>搭龍神巴士（81/91/95 號）至<strong>滝尻（Takijiri）</strong>；若已買好押印帳且今日不爬 5 號章，可直接搭至「鍛冶屋川口」少走一段。</li>
+                  <li>於滝尻茶屋蓋 <strong>4 號章</strong>；若天氣晴朗、體力充足，可先輕裝陡上至 <strong>5 號不寝王子</strong>蓋章再折返（隔天就能搭公車到栗栖川省一段大陡坡）。</li>
+                  <li>沿馬路一路緩升至山頂 <strong>3 號潮見峠</strong>（有休息室與乾淨公廁）。</li>
+                  <li>連續下坡前往 <strong>2 號北郡越</strong>（過橋轉入樹下，附近有免治馬桶公廁與販賣機）。</li>
+                  <li>至「向越」站搭 <strong>90 號巴士</strong>（或續走馬路）抵 <strong>1 號稲葉根王子</strong>，蓋完章於對面超市稍作補給，搭 <strong>80 號巴士</strong>返回紀伊田邊。</li>
+                </ol>
+                <a class="map-btn" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/%E6%97%A5%E6%9C%AC,+%E5%92%8C%E6%AD%8C%E5%B1%B1%E7%9C%8C%E7%94%B0%E8%BE%BA%E5%B8%82%E4%B8%AD%E8%BE%BA%E8%B7%AF%E7%94%BA%E6%A0%97%E6%A0%96%E5%B7%9D859,+%E4%B8%AD%E9%82%8A%E8%B7%AF%EF%BC%9A04.%E6%BB%9D%E5%B0%BB%E7%8E%8B%E5%AD%90/Shiomi+Pass,+Tanabe,+Wakayama,+Japan/Hokusogi-goe+%E5%8C%97%E9%83%A1%E8%B6%8A,+1278-2+%E9%AE%8E%E5%B7%9D,+%E7%94%B0%E8%BE%BA%E5%B8%82+%E5%92%8C%E6%AD%8C%E5%B1%B1%E7%9C%8C,+Japan/%E6%97%A5%E6%9C%AC,+%E5%92%8C%E6%AD%8C%E5%B1%B1%E7%9C%8C%E4%B8%8A%E5%AF%8C%E7%94%B0%E7%94%BA%E4%B8%8A%E5%B2%A9%E7%94%B02988-2,+%E7%A8%B2%E8%91%89%E6%A0%B9%E7%8E%8B%E5%AD%90%E7%A5%9E%E7%A4%BE/data=!4m26!4m25!1m5!1m1!19sChIJ62JF-mGpB2AR7QAxXZtYMdM!2m2!1d135.5037224!2d33.7755542!1m5!1m1!19sChIJi7rhoY4HB2AR1pzIpOA5Q3E!2m2!1d135.48063489999998!2d33.7820167!1m5!1m1!19sChIJBVKrIOOpB2ARmmDz4nKrFXE!2m2!1d135.4991329!2d33.739136099999996!1m5!1m1!19sChIJVxNYdKWoB2AR97kMPkj5Hpk!2m2!1d135.4538762!2d33.7127366!3e2?entry=gemini&utm_source=gemini&utm_campaign=gem-default">📍 開啟 Day 2 Google Maps 步行路線</a>
+              </div>
+            </div>
+            <div>
+              <div class="info-block">
+                <h4>💮 當日蓋章點</h4>
+                <div class="stamp-pills">
+                  <span class="stamp-pill dual">04 滝尻王子（雙朝聖）</span>
+                  <span class="stamp-pill dual">05 不寝王子（選配）</span>
+                  <span class="stamp-pill">03 潮見峠</span>
+                  <span class="stamp-pill">02 北郡越</span>
+                  <span class="stamp-pill">01 稲葉根王子</span>
+                </div>
+              </div>
+              <div class="tip-note warn">
+                ⚠️ <strong>雨天安全警告</strong>：下雨時切勿硬爬 4→5 號章的樹根陡坡，也不要走潮見峠泥濘陡峭的產業小徑，全程改走柏油路最安全。另留意日落時間，天黑前走不出山徑請直接於向越搭 90 號巴士。
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- DAY 3 -->
+      <article class="day-card" data-day-card="3">
+        <div class="day-card-head">
+          <div class="day-title-wrap">
+            <span class="day-badge">DAY 3</span>
+            <h3>滝尻王子（或栗栖川）→ 高原熊野神社 → 近露王子</h3>
+          </div>
+          <div class="day-meta">
+            <span class="meta-chip">🥾 約 14–16 km</span>
+            <span class="meta-chip">⏱️ 7–8 小時（負重）</span>
+            <span class="meta-chip">🏠 民宿和合</span>
+          </div>
+        </div>
+        <div class="day-card-body">
+          <div class="day-grid">
+            <div>
+              <div class="info-block">
+                <h4>🥾 行走與公車路線</h4>
+                <ol>
+                  <li>搭 <strong>06:16 早班公車</strong>從紀伊田邊出發至<strong>滝尻</strong>（若前日已先蓋 5 號章，可搭 81 號公車至<strong>栗栖川</strong>下車直上高原熊野神社）。</li>
+                  <li>從滝尻出發即為樹根陡上坡，經 <strong>5 號不寝王子</strong>抵 <strong>6 號高原熊野神社</strong>（往下走有絕佳展望台、廁所與販賣機，適合午餐休息）。</li>
+                  <li>續行林道經 <strong>7 號大門王子</strong>、<strong>8 號十丈王子</strong>（有廁所與休憩椅）。</li>
+                  <li>過十丈王子後迎來<strong>超長陡下坡</strong>至 <strong>9 號大坂本王子</strong>（過橋即達，此段無手機訊號）。</li>
+                  <li>續行經著名地標 <strong>10 號牛馬童子</strong>石像，下切過橋抵 <strong>11 號近露王子</strong>，步行數分鐘入住<strong>民宿和合</strong>。</li>
+                </ol>
+                <a class="map-btn" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/%E6%97%A5%E6%9C%AC,+%E5%92%8C%E6%AD%8C%E5%B1%B1%E7%9C%8C%E7%94%B0%E8%BE%BA%E5%B8%82%E4%B8%AD%E8%BE%BA%E8%B7%AF%E7%94%BA%E6%A0%97%E6%A0%96%E5%B7%9D859,+%E4%B8%AD%E9%82%8A%E8%B7%AF%EF%BC%9A04.%E6%BB%9D%E5%B0%BB%E7%8E%8B%E5%AD%90/Takahara+Kumano+Shrine,+1120+%E4%B8%AD%E8%BE%BA%E8%B7%AF%E7%94%BA%E9%AB%98%E5%8E%9F,+%E7%94%B0%E8%BE%BA%E5%B8%82+%E5%92%8C%E6%AD%8C%E5%B1%B1%E7%9C%8C,+Japan/Gyuba-doji+Statue%E7%89%9B%E9%A6%AC%E7%AB%A5%E5%AD%90%E5%83%8F,+1940+%E4%B8%AD%E8%BE%BA%E8%B7%AF%E7%94%BA%E8%BF%91%E9%9C%B2,+%E7%94%B0%E8%BE%BA%E5%B8%82+%E5%92%8C%E6%AD%8C%E5%B1%B1%E7%9C%8C,+Japan/%E6%97%A5%E6%9C%AC,+%E5%92%8C%E6%AD%8C%E5%B1%B1%E7%9C%8C%E7%94%B0%E8%BE%BA%E5%B8%82%E4%B8%AD%E8%BE%BA%E8%B7%AF%E7%94%BA%E8%BF%91%E9%9C%B2901,+%E8%BF%91%E9%9C%B2%E7%8E%8B%E5%AD%90/%E6%97%A5%E6%9C%AC,+%E5%92%8C%E6%AD%8C%E5%B1%B1%E7%9C%8C%E7%94%B0%E8%BE%BA%E5%B8%82%E4%B8%AD%E8%BE%BA%E8%B7%AF%E7%94%BA%E8%BF%91%E9%9C%B2%EF%BC%91%EF%BC%91%EF%BC%94%EF%BC%91%E2%88%92%EF%BC%91,+%E6%B0%91%E5%AE%BF%E5%92%8C%E5%90%88+Minshuku+WAGO/data=!4m32!4m31!1m5!1m1!19sChIJ62JF-mGpB2AR7QAxXZtYMdM!2m2!1d135.5037224!2d33.7755542!1m5!1m1!19sChIJRVMPrKCrB2ARCGaSum-tSGs!2m2!1d135.5293699!2d33.7942573!1m5!1m1!19sChIJwWzdxX1VBmARwFpYkdqKZM0!2m2!1d135.6015809!2d33.8107939!1m5!1m1!19sChIJtdEaNZJVBmARc3HK-5bvVcc!2m2!1d135.605628!2d33.814380799999995!1m5!1m1!19sChIJg7vyMH9VBmAR9DCswWKZan8!2m2!1d135.6066007!2d33.8143629!3e2?entry=gemini&utm_source=gemini&utm_campaign=gem-default">📍 開啟 Day 3 Google Maps 步行路線</a>
+              </div>
+            </div>
+            <div>
+              <div class="info-block">
+                <h4>💮 當日蓋章點（起自此段兩本手冊皆須蓋）</h4>
+                <div class="stamp-pills">
+                  <span class="stamp-pill dual">04 滝尻王子</span>
+                  <span class="stamp-pill dual">05 不寝王子</span>
+                  <span class="stamp-pill dual">06 高原熊野神社</span>
+                  <span class="stamp-pill dual">07 大門王子</span>
+                  <span class="stamp-pill dual">08 十丈王子</span>
+                  <span class="stamp-pill dual">09 大坂本王子</span>
+                  <span class="stamp-pill dual">10 牛馬童子</span>
+                  <span class="stamp-pill dual">11 近露王子</span>
+                </div>
+              </div>
+              <div class="info-block">
+                <h4>🏠 住宿與補給</h4>
+                <p><strong>民宿和合（Minshuku WAGO）</strong>：老闆通中英文且極度熱情，建議訂房時即預訂晚餐、隔日早餐與午餐便當（有飲食忌口可提前溝通）。步行 10 分鐘有 <strong>A-Coop 超市（08:30–18:00）</strong>，村內餐廳多於 17:30 打烊。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- DAY 4 -->
+      <article class="day-card" data-day-card="4">
+        <div class="day-card-head">
+          <div class="day-title-wrap">
+            <span class="day-badge">DAY 4</span>
+            <h3>近露王子 → 熊野本宮大社 → 大齋原 → 湯之峰溫泉</h3>
+          </div>
+          <div class="day-meta">
+            <span class="meta-chip">🥾 約 25+ km（全程最長）</span>
+            <span class="meta-chip">⏱️ 9–10 小時</span>
+            <span class="meta-chip">♨️ J-Hoppers 湯之峰</span>
+          </div>
+        </div>
+        <div class="day-card-body">
+          <div class="day-grid">
+            <div>
+              <div class="info-block">
+                <h4>🥾 行走與公車路線</h4>
+                <ol>
+                  <li>06:30 早起出發，先走 5 公里友善平緩路抵 <strong>12 號継桜王子</strong>（野中一方杉）與步行 2 分鐘外的 <strong>13 號秀衡桜</strong>（旁有廁所）。</li>
+                  <li>進入深山無訊號段，改走<strong>岩神王子原始路段</strong>抵達 <strong>14 號蛇形地藏</strong>（適合午餐休息），續行經 <strong>15 號湯川王子</strong>、<strong>16 號猪鼻王子</strong>。</li>
+                  <li>看到 <strong>60 號路標時選最左側靠山壁小路</strong>前往 <strong>17 號発心門王子</strong>（有廁所與販賣機，手機訊號恢復）。</li>
+                  <li>進入風景絕美的遊客精華段：<strong>18 號水呑王子</strong> → <strong>19 號伏拝王子</strong>（遠眺大鳥居、茶屋）→ <strong>20 號祓殿王子</strong> → <strong>21 號熊野本宮大社</strong>（雙朝聖認證、敲太鼓）→ <strong>22 號旧社地大斎原</strong>。</li>
+                  <li>穿過大齋原草坪至 <strong>Oyunohara-mae 站</strong>，搭 <strong>特急 301 或 80 號巴士</strong>至<strong>湯之峰溫泉</strong>，步行 7 分鐘入住 J-Hoppers。</li>
+                </ol>
+                <a class="map-btn" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/%E6%97%A5%E6%9C%AC,+%E5%92%8C%E6%AD%8C%E5%B1%B1%E7%9C%8C%E7%94%B0%E8%BE%BA%E5%B8%82%E4%B8%AD%E8%BE%BA%E8%B7%AF%E7%94%BA%E8%BF%91%E9%9C%B2%EF%BC%91%EF%BC%91%EF%BC%94%EF%BC%91%E2%88%92%EF%BC%91,+%E6%B0%91%E5%AE%BF%E5%92%8C%E5%90%88+Minshuku+WAGO/Tsugizakura-Oji,+Nakahechicho+Nonaka,+Tanabe,+Wakayama,+Japan/%E6%97%A5%E6%9C%AC,+Wakayama,+Tanabe,+Hongucho+Mikoshi,+%E7%99%BC%E5%BF%83%E9%96%80%E7%8E%8B%E5%AD%90/%E6%97%A5%E6%9C%AC,+%E5%92%8C%E6%AD%8C%E5%B1%B1%E7%9C%8C%E7%94%B0%E8%BE%BA%E5%B8%82%E6%9C%AC%E5%AE%AE%E7%94%BA%E6%9C%AC%E5%AE%AE1110,+%E7%86%8A%E9%87%8E%E6%9C%AC%E5%AE%AE%E5%A4%A7%E7%A4%BE/%E6%97%A5%E6%9C%AC,+%E5%92%8C%E6%AD%8C%E5%B1%B1%E7%9C%8C%E7%94%B0%E8%BE%BA%E5%B8%82%E6%9C%AC%E5%AE%AE%E7%94%BA%E6%9C%AC%E5%AE%AE1,+%E5%A4%A7%E9%BD%8B%E5%8E%9F/data=!4m32!4m31!1m5!1m1!19sChIJg7vyMH9VBmAR9DCswWKZan8!2m2!1d135.6066007!2d33.8143629!1m5!1m1!19sChIJGytT6kFVBmARZeJ2Zf6Uu2Y!2m2!1d135.634172!2d33.82832!1m5!1m1!19sChIJefpZFcNXBmAReU6Cd_AfxNc!2m2!1d135.7206928!2d33.8617614!1m5!1m1!19sChIJP3bnaCFaBmARAu9qmLB6eXA!2m2!1d135.7734753!2d33.8405706!1m5!1m1!19sChIJK7npYSFaBmARBzB9yyxPD4g!2m2!1d135.774392!2d33.834440799999996!3e2?entry=gemini&utm_source=gemini&utm_campaign=gem-default">📍 開啟 Day 4 Google Maps 步行路線</a>
+              </div>
+            </div>
+            <div>
+              <div class="info-block">
+                <h4>💮 當日蓋章點（12 枚！）</h4>
+                <div class="stamp-pills">
+                  <span class="stamp-pill dual">12 継桜王子</span>
+                  <span class="stamp-pill dual">13 秀衡桜</span>
+                  <span class="stamp-pill dual">14 蛇形地蔵</span>
+                  <span class="stamp-pill dual">15 湯川王子</span>
+                  <span class="stamp-pill dual">16 猪鼻王子</span>
+                  <span class="stamp-pill dual">17 発心門王子</span>
+                  <span class="stamp-pill dual">18 水呑王子</span>
+                  <span class="stamp-pill dual">19 伏拝王子</span>
+                  <span class="stamp-pill dual">20 祓殿王子</span>
+                  <span class="stamp-pill dual">21 熊野本宮大社</span>
+                  <span class="stamp-pill">22 旧社地大斎原</span>
+                  <span class="stamp-pill">23 湯峯王子</span>
+                </div>
+              </div>
+              <div class="tip-note warn">
+                ⚠️ <strong>重要路況與夜間提醒</strong>：熊瀨川王子往蛇形地藏之「中邊路迂回路」已於 <strong>2025/10/01 起禁止通行</strong>，務必改走「岩神王子原始路段」並準備離線地圖（此段 3–4 小時無訊號）。湯之峰車站至 J-Hoppers 有段無路燈山路，建議搭 17:59 前班次抵達；23 號章離青旅僅 1 分鐘，天黑可隔早再蓋。
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- DAY 5 -->
+      <article class="day-card" data-day-card="5">
+        <div class="day-card-head">
+          <div class="day-title-wrap">
+            <span class="day-badge">DAY 5</span>
+            <h3>小雲取越（請川 → 小口）＋ 熊野川川舟中心 24 號章</h3>
+          </div>
+          <div class="day-meta">
+            <span class="meta-chip">🥾 約 13 km</span>
+            <span class="meta-chip">⏱️ 約 5 小時（復健日）</span>
+            <span class="meta-chip">🏠 SEN.HAVEN SAKURAI</span>
+          </div>
+        </div>
+        <div class="day-card-body">
+          <div class="day-grid">
+            <div>
+              <div class="info-block">
+                <h4>🥾 行走與公車路線</h4>
+                <ol>
+                  <li>若前晚未蓋 <strong>23 號湯峯王子</strong>，一早出門左轉步行 1 分鐘蓋章。</li>
+                  <li>搭 <strong>06:46 公車</strong>從湯之峰前往<strong>請川</strong>（有 Yamazaki Y Shop 超商可補給）；若不需採買可搭至下一站<strong>下地橋</strong>，距 <strong>41 號請川</strong>押印所更近。</li>
+                  <li>進入「小雲取越」山徑，經 <strong>40 號石堂茶屋跡</strong>、壯麗的<strong>百間ぐら展望台</strong>與櫻茶屋涼亭（涼亭後一路陡下，建議戴護膝）。</li>
+                  <li>下切至河川處 <strong>39 號小和瀬渡し場跡</strong>，抵達 <strong>38 號小口（大雲取登り口）</strong>與住宿點。</li>
+                  <li><strong>關鍵支線（17:00 前）</strong>：於小口寄放行李後，搭計程車（10–15 分鐘）或公車（65 號於神丸轉 51 號）至<strong>道の駅熊野川（川舟中心）</strong>蓋 <strong>24 號章</strong>。</li>
+                </ol>
+                <a class="map-btn" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/Ukegawa/%E6%97%A5%E6%9C%AC,+%E5%92%8C%E6%AD%8C%E5%B1%B1%E7%9C%8C%E6%96%B0%E5%AE%AE%E5%B8%82%E7%86%8A%E9%87%8E%E5%B7%9D%E7%94%BA%E4%B8%8A%E9%95%B7%E4%BA%95425%E7%95%AA%E5%9C%B0,+SEN.HAVEN+SAKURAI/data=!4m14!4m13!1m5!1m1!19sChIJZUNWmFJaBmARKNMQb0rVCX0!2m2!1d135.7886165!2d33.821601099999995!1m5!1m1!19sChIJP6mBMsVDBmARp9tawrhhJDg!2m2!1d135.84207809999998!2d33.758876!3e2?entry=gemini&utm_source=gemini&utm_campaign=gem-default">📍 開啟 Day 5 Google Maps 步行路線</a>
+              </div>
+            </div>
+            <div>
+              <div class="info-block">
+                <h4>💮 當日蓋章點</h4>
+                <div class="stamp-pills">
+                  <span class="stamp-pill">41 請川</span>
+                  <span class="stamp-pill">40 石堂茶屋跡</span>
+                  <span class="stamp-pill">39 小和瀬渡し場跡</span>
+                  <span class="stamp-pill">38 小口</span>
+                  <span class="stamp-pill">24 川の古道（17:00收）</span>
+                </div>
+              </div>
+              <div class="info-block">
+                <h4>🏠 住宿與村落亮點</h4>
+                <ul>
+                  <li><strong>SEN.HAVEN SAKURAI</strong>：小口房源極稀缺，務必最早搶訂；含便當、早餐、飲品與洗衣機。</li>
+                  <li><strong>南方商店（07:00–18:00）</strong>：老闆娘超親切，可採買泡麵、水果與明日大雲取越糧食。</li>
+                  <li><strong>Kumoma Café</strong>：南方商店對面，手刷抹茶與巴斯克蛋糕是山中驚喜！</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- DAY 6 -->
+      <article class="day-card" data-day-card="6">
+        <div class="day-card-head">
+          <div class="day-title-wrap">
+            <span class="day-badge">DAY 6</span>
+            <h3>大雲取越（小口 → 熊野那智大社 → 飛瀧神社 → 大門坂）</h3>
+          </div>
+          <div class="day-meta">
+            <span class="meta-chip">🥾 約 15–18 km（魔王級）</span>
+            <span class="meta-chip">⛰️ 最高點越前峠 865m</span>
+            <span class="meta-chip">🏠 花子のいえ</span>
+          </div>
+        </div>
+        <div class="day-card-body">
+          <div class="day-grid">
+            <div>
+              <div class="info-block">
+                <h4>🥾 行走路線與省力選擇</h4>
+                <ol>
+                  <li>從小口出發即展開 <strong>2–2.5 小時連續陡上「胴切坂」</strong>，直攻中邊路最高點<strong>越前峠</strong>。</li>
+                  <li>下切經石板瀑布流徑抵 <strong>37 號地蔵茶屋跡</strong>（有廁所與兩台販賣機）。</li>
+                  <li><strong>膝蓋保護替代方案</strong>：地藏茶屋後至那智大社無印章，若體力或膝蓋吃緊，可改走平緩柏油公路約 2–2.5 小時抵<strong>那智高原公園</strong>，再接 30 分鐘山徑下坡至那智大社（比正統山徑少上下起伏）。</li>
+                  <li>依序參拜並蓋章：<strong>36 號青岸渡寺</strong>（寺內左側；三重塔＋那智瀑布經典視角）→ <strong>35 號熊野那智大社</strong> → <strong>34 號飛瀧神社（16:00 前參拜，社務所前蓋章）</strong>。</li>
+                  <li>沿 800 年夫婦杉古道下<strong>大門坂</strong>，蓋 <strong>33 號多富気王子</strong>；蓋完往回走有一條隱密小徑穿下約 2 分鐘即達民宿。</li>
+                </ol>
+                <a class="map-btn" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/%E6%97%A5%E6%9C%AC,+%E5%92%8C%E6%AD%8C%E5%B1%B1%E7%9C%8C%E6%96%B0%E5%AE%AE%E5%B8%82%E7%86%8A%E9%87%8E%E5%B7%9D%E7%94%BA%E4%B8%8A%E9%95%B7%E4%BA%95425%E7%95%AA%E5%9C%B0,+SEN.HAVEN+SAKURAI/Jizo-jaya+Teahouse+Remains+Memorial+Stamp,+Kuchiirogawa,+Nachikatsuura,+Wakayama,+Japan/%E6%97%A5%E6%9C%AC,+%E5%92%8C%E6%AD%8C%E5%B1%B1%E7%9C%8C%E9%82%A3%E6%99%BA%E5%8B%9D%E6%B5%A6%E7%94%BA%E9%82%A3%E6%99%BA%E5%B1%B11,+%E7%86%8A%E9%87%8E%E9%82%A3%E6%99%BA%E5%A4%A7%E7%A4%BE/%E6%97%A5%E6%9C%AC,+Wakayama,+Nachikatsuura,+Nachisan,+%EF%BC%91,+%E9%A3%9B%E7%80%A7%E7%A5%9E%E7%A4%BE/%E6%97%A5%E6%9C%AC,+%E5%92%8C%E6%AD%8C%E5%B1%B1%E7%9C%8C%E9%82%A3%E6%99%BA%E5%8B%9D%E6%B5%A6%E7%94%BA%E9%82%A3%E6%99%BA%E5%B1%B1%EF%BC%94%EF%BC%93%EF%BC%94%E2%88%92%EF%BC%94/data=!4m32!4m31!1m5!1m1!19sChIJP6mBMsVDBmARp9tawrhhJDg!2m2!1d135.84207809999998!2d33.758876!1m5!1m1!19sChIJ2RUhZ29BBmARNErutePmBfs!2m2!1d135.8513663!2d33.714361!1m5!1m1!19sChIJ1d7uC3cVBmARsVLmY1fG2yw!2m2!1d135.8901334!2d33.6686506!1m5!1m1!19sChIJ108dafQ_BmARKsFtiLDK-qo!2m2!1d135.8881657!2d33.673761299999995!1m5!1m1!19sChIJpUwKveQ_BmARzYxKzZiLCOQ!2m2!1d135.8984821!2d33.6718711!3e2?entry=gemini&utm_source=gemini&utm_campaign=gem-default">📍 開啟 Day 6 Google Maps 步行路線</a>
+              </div>
+            </div>
+            <div>
+              <div class="info-block">
+                <h4>💮 當日蓋章點</h4>
+                <div class="stamp-pills">
+                  <span class="stamp-pill">37 地蔵茶屋跡</span>
+                  <span class="stamp-pill">36 青岸渡寺</span>
+                  <span class="stamp-pill">35 熊野那智大社</span>
+                  <span class="stamp-pill">34 飛瀧神社（16:00止）</span>
+                  <span class="stamp-pill">33 多富気王子（大門坂）</span>
+                </div>
+              </div>
+              <div class="tip-note warn">
+                ⚠️ <strong>無超商提醒</strong>：住宿點「花子のいえ」空間寬敞、附廚房與隔日早餐食材，但周邊<strong>沒有超商、餐廳或販賣機</strong>；那智商店街多賣伴手禮與霜淇淋，務必在小口南方商店先買好當晚簡易晚餐！
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- DAY 7 -->
+      <article class="day-card" data-day-card="7">
+        <div class="day-card-head">
+          <div class="day-title-wrap">
+            <span class="day-badge">DAY 7</span>
+            <h3>新宮市收尾 8 枚印章 ＋ 領取中邊路全踏破證明書</h3>
+          </div>
+          <div class="day-meta">
+            <span class="meta-chip">🚌 公車＋市區步行</span>
+            <span class="meta-chip">🏆 領取全踏破證書</span>
+            <span class="meta-chip">🚆 新宮站賦歸</span>
+          </div>
+        </div>
+        <div class="day-card-body">
+          <div class="day-grid">
+            <div>
+              <div class="info-block">
+                <h4>🚌 串聯路線與領證流程</h4>
+                <ol>
+                  <li>從花子のいえ步行下坡約 20 分鐘抵 <strong>32 號市野々王子</strong>。</li>
+                  <li>至「市野々小學校前」搭公車到「那智站」，過馬路至補陀洛山寺面對左手邊一次蓋 <strong>31 號補陀洛山寺</strong> 與 <strong>30 號浜の宮王子</strong>。</li>
+                  <li>搭公車至「港口（Minato-guchi）」下車往回走，依指標進入林徑蓋 <strong>29 號小狗子峠</strong>。</li>
+                  <li>回港口站搭公車至「広角（高野坂）」，<strong>請先導航「和歌山縣新宮警察署」旁穿入</strong>（較平坦好走，勿盲從 Google 走陡窄小徑），蓋 <strong>28 號高野坂</strong>。</li>
+                  <li>搭車至新宮站前，先於<strong>新宮市觀光協會</strong>付費寄物（500円，17:00 前取回），再輕裝步行完攻市區三社：<strong>27 號阿須賀神社</strong>（17:00 收章）→ <strong>25 號熊野速玉大社</strong> → <strong>26 號神倉神社</strong>。</li>
+                  <li>返回<strong>新宮市觀光協會</strong>領取行李與<strong>中邊路完全踏破證明書</strong>！接著至新宮站取票搭車往和歌山／大阪。</li>
+                </ol>
+                <a class="map-btn" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/%E6%97%A5%E6%9C%AC,+%E5%92%8C%E6%AD%8C%E5%B1%B1%E7%9C%8C%E9%82%A3%E6%99%BA%E5%8B%9D%E6%B5%A6%E7%94%BA%E9%82%A3%E6%99%BA%E5%B1%B1%EF%BC%94%EF%BC%93%EF%BC%94%E2%88%92%EF%BC%94/%E6%97%A5%E6%9C%AC,+%E5%92%8C%E6%AD%8C%E5%B1%B1%E7%9C%8C%E9%82%A3%E6%99%BA%E5%8B%9D%E6%B5%A6%E7%94%BA%E6%B5%9C%E3%83%8E%E5%AE%AE348,+%E8%A3%9C%E9%99%80%E6%B4%9B%E5%B1%B1%E5%AF%BA/%E6%97%A5%E6%9C%AC,+%E5%92%8C%E6%AD%8C%E5%B1%B1%E7%9C%8C%E6%96%B0%E5%AE%AE%E5%B8%82%E6%96%B0%E5%AE%AE2320,+%E9%AB%98%E9%87%8E%E5%9D%82/%E6%97%A5%E6%9C%AC,+%E5%92%8C%E6%AD%8C%E5%B1%B1%E7%9C%8C%E6%96%B0%E5%AE%AE%E5%B8%82%E6%96%B0%E5%AE%AE1%E7%95%AA%E5%9C%B0,+%E7%86%8A%E9%87%8E%E9%80%9F%E7%8E%89%E5%A4%A7%E7%A4%BE/%E6%97%A5%E6%9C%AC,+%E5%92%8C%E6%AD%8C%E5%B1%B1%E7%9C%8C%E6%96%B0%E5%AE%AE%E5%B8%82%E7%A5%9E%E5%80%89%EF%BC%91%E4%B8%81%E7%9B%AE%EF%BC%91%EF%BC%93%E2%88%928,+%E7%A5%9E%E5%80%89%E7%A5%9E%E7%A4%BE/%E6%97%A5%E6%9C%AC,+%E5%92%8C%E6%AD%8C%E5%B1%B1%E7%9C%8C%E6%96%B0%E5%AE%AE%E5%B8%82%E5%BE%90%E7%A6%8F%EF%BC%92%E4%B8%81%E7%9B%AE%EF%BC%91%E2%88%9211,+%E6%96%B0%E5%AE%AE%E5%B8%82%E8%A6%B3%E5%85%89%E5%8D%94%E4%BC%9A/data=!4m38!4m37!1m5!1m1!19sChIJpUwKveQ_BmARzYxKzZiLCOQ!2m2!1d135.8984821!2d33.6718711!1m5!1m1!19sChIJM_fXyLcVBmARc52GUeSuYHg!2m2!1d135.9345017!2d33.6446892!1m5!1m1!19sChIJj6kPL5ITBmARIh14jBzfo9I!2m2!1d135.9915861!2d33.7007599!1m5!1m1!19sChIJdbGt8qZsBmARuhkpTB1WUDE!2m2!1d135.9835101!2d33.7322225!1m5!1m1!19sChIJM-iYrqtsBmAR10DsdgkkKaw!2m2!1d135.9827852!2d33.7223336!1m5!1m1!19sChIJ8-WEWbNsBmARTHmatWkSFJk!2m2!1d135.9946972!2d33.7254244!3e2?entry=gemini&utm_source=gemini&utm_campaign=gem-default">📍 開啟 Day 7 Google Maps 串聯路線</a>
+              </div>
+            </div>
+            <div>
+              <div class="info-block">
+                <h4>💮 當日蓋章點（最後 8 枚）</h4>
+                <div class="stamp-pills">
+                  <span class="stamp-pill">32 市野々王子</span>
+                  <span class="stamp-pill">31 補陀洛山寺</span>
+                  <span class="stamp-pill">30 浜の宮王子</span>
+                  <span class="stamp-pill">29 小狗子峠</span>
+                  <span class="stamp-pill">28 高野坂</span>
+                  <span class="stamp-pill">27 阿須賀神社</span>
+                  <span class="stamp-pill">25 熊野速玉大社</span>
+                  <span class="stamp-pill">26 神倉神社</span>
+                </div>
+              </div>
+              <div class="tip-note">
+                💡 <strong>救膝蓋必看秘訣</strong>：<strong>26 號神倉神社</strong>的押印所就在入口處右側，<strong>完全不需要爬上 538 階超陡石梯</strong>即可蓋章！新宮市區與秦朝徐福傳說淵源深厚，順路可逛徐福公園。
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- SECTION 2: INTERACTIVE 41 STAMP TRACKER -->
+    <section id="stamps">
+      <div class="sec-header">
+        <h2>💮 41 號押印所互動集章卡</h2>
+        <span class="sec-tag">點擊印章即可紀錄進度（自動儲存於本機瀏覽器）</span>
+      </div>
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
+          <div>
+            <strong id="stampProgressText" style="color:var(--forest); font-size:1.05rem;">已收集 0 / 41 枚印章</strong>
+            <span style="font-size:0.84rem; color:var(--ink-muted); margin-left:0.6rem;">（標註 ★ 為 04–21 雙朝聖護照必蓋段）</span>
+          </div>
+          <button class="tool-btn" id="resetStampsBtn">↺ 重置集章紀錄</button>
+        </div>
+        <div class="progress-bar-wrap">
+          <div class="progress-bar-fill" id="stampProgressBar"></div>
+        </div>
+        <div class="stamp-grid" id="stampGrid"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: KEY TIPS -->
+    <section id="tips">
+      <div class="sec-header">
+        <h2>⚠️ 實戰重點提示與避坑指南</h2>
+        <span class="sec-tag">出發前與行走期間必讀的核心事項</span>
+      </div>
+      <div class="cards-grid-2">
+        <div class="tip-card">
+          <h3>🚧 路況警報與無訊號區段</h3>
+          <ul>
+            <li><strong>中邊路迂回路封閉</strong>：熊瀨川王子往蛇形地藏之迂回路已於 <strong>2025/10/01 起禁止通行</strong>，請務必改走原本的<strong>岩神王子原始路段</strong>。</li>
+            <li><strong>長時間無手機訊號</strong>：Day 3 大坂本王子周邊、Day 4 岩神王子～蛇形地藏段（長達 3–4 小時）完全無訊號，事前務必下載離線地形圖。</li>
+            <li><strong>關鍵岔路提醒</strong>：Day 4 見到 60 號路標選「最左側靠山壁小路」；Day 7 高野坂勿盲信 Google 導航，請改經「和歌山縣新宮警察署」旁進入。</li>
+          </ul>
+        </div>
+        <div class="tip-card">
+          <h3>🧭 GPX 導航正確搭配法</h3>
+          <ul>
+            <li><strong>真實軌跡＋點位並用</strong>：山區導航切勿使用「點對點直線」檔，務必自<strong>健行筆記</strong>或 <strong>Traileasy</strong> 下載山友實測的高密度真實山徑 GPX，匯入 GPS 手錶與離線健行 App（YAMAP / Gaia GPS）。</li>
+            <li><strong>Google My Maps 分工</strong>：個人 Google 我的地圖建議隱藏直線，僅保留 41 個押印所與住宿點地標，用來查公車站、城鎮動線與餐廳最清晰。</li>
+            <li><strong>挑選新版軌跡</strong>：下載 Day 4 軌跡時，優先選擇 2025/10 以後或明確行經岩神王子的版本。</li>
+          </ul>
+        </div>
+        <div class="tip-card">
+          <h3>💮 押印帳與蓋章禮儀</h3>
+          <ul>
+            <li><strong>兩本手冊差異</strong>：「中邊路押印帳（100円）」集滿 41 章可領完全踏破證書；「雙朝聖護照（免費）」僅需完成 4–21 號核心段即可認證。</li>
+            <li><strong>官方印台禮儀</strong>：熊野本宮大社不建議使用一般非指定印泥（易暈透或傷章）；若自備請選用日本常見的<strong>寫吉達印台（Shachihata）</strong>，且蓋完務必擦拭印面。</li>
+            <li><strong>收章截止時間</strong>：24 號川舟中心、27 號阿須賀神社與新宮市觀光協會皆於 <strong>17:00 結束</strong>；34 號飛瀧神社參拜至 <strong>16:00</strong>。</li>
+          </ul>
+        </div>
+        <div class="tip-card">
+          <h3>🦵 體能配速與膝蓋保護</h3>
+          <ul>
+            <li><strong>護膝與登山杖必備</strong>：Day 3 十丈王子後、Day 5 櫻茶屋後、Day 6 越前峠下切皆為長陡下坡，穿戴護膝＋雙杖可大幅減緩膝蓋負擔。</li>
+            <li><strong>負重控制</strong>：影片實測 30L 輕量背包每日負重約 <strong>6 公斤上下</strong>最剛好，多餘衣物可評估寄放或精簡。</li>
+            <li><strong>彈性保命路線</strong>：Day 2 雨天改走柏油路；Day 6 地藏茶屋後可改走公路 2 小時至那智高原公園；Day 7 神倉神社不必爬 538 階即可在入口右側蓋章。</li>
+          </ul>
+        </div>
+        <div class="tip-card">
+          <h3>🍱 山區餐飲與補給時間</h3>
+          <ul>
+            <li><strong>極早打烊注意</strong>：近露餐廳 17:30、A-Coop 超市 18:00 關門；本宮大社 Yamazaki 超商 18:00 關門；湯之峰與花子のいえ周邊皆無超商。</li>
+            <li><strong>飲食需求提前溝通</strong>：若有素食或特殊飲食習慣，建議訂房時即先告知民宿（如民宿和合老闆通中文好溝通），並在紀伊田邊、請川、小口南方商店提前補齊乾糧與即時食品。</li>
+            <li><strong>飲水規劃</strong>：每天途中至少會遇到 1–2 次自動販賣機，仍建議出發備妥 1–1.5L 水與電解質粉／鹽錠。</li>
+          </ul>
+        </div>
+        <div class="tip-card">
+          <h3>🛏️ 住宿搶房與寄物撇步</h3>
+          <ul>
+            <li><strong>先訂房再買機票</strong>：近露、湯之峰、小口、那智大門坂房源極少（尤其小口幾乎秒殺），建議行程確定後立即搶訂 5 間住宿。</li>
+            <li><strong>輕裝收尾</strong>：Day 7 抵達新宮市區時，可先將大背包寄放於<strong>新宮市觀光協會（500円/件，17:00 前取）</strong>，再輕鬆步行完攻最後三社並回來領證！</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: BEST SEASONS -->
+    <section id="seasons">
+      <div class="sec-header">
+        <h2>🍂 適合季節與氣候穿衣指南</h2>
+        <span class="sec-tag">紀伊半島屬日本多雨區，任何季節皆須備妥輕量雨衣</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>季節</th>
+              <th>推薦度</th>
+              <th>氣溫參考（山區）</th>
+              <th>景觀與氣候特色</th>
+              <th>裝備與穿衣建議</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>春季<br/>（3月–5月）</strong></td>
+              <td class="badge-stars">★★★★☆<br/><span class="tag-pill">櫻花與新綠</span></td>
+              <td>早晚 6–10°C<br/>白天 18–23°C</td>
+              <td>影片實測為 4 月初，沿途山櫻、大齋原櫻花鳥居絕美；天氣變化較大，偶有春雨與晨霧。</td>
+              <td>羊毛快乾底層＋薄防風防水外套；早晚加輕羽絨；雨衣與背包套必備。</td>
+            </tr>
+            <tr>
+              <td><strong>夏季<br/>（6月–8月）</strong></td>
+              <td class="badge-stars">★★☆☆☆<br/><span class="tag-pill red">多雨悶熱</span></td>
+              <td>白天 26–33°C<br/>濕度極高</td>
+              <td>6 月梅雨季、7–8 月高溫悶熱且有颱風與午後雷陣雨，山區濕滑且偶有山蛭出沒。</td>
+              <td>大量補水與電解質、防蚊／防蛭噴霧、高度透氣排汗衣，密切留意颱風停班資訊。</td>
+            </tr>
+            <tr>
+              <td><strong>秋季<br/>（9月–11月）</strong></td>
+              <td class="badge-stars">★★★★★<br/><span class="tag-pill">最推薦黃金季</span></td>
+              <td>早晚 8–14°C<br/>白天 18–24°C</td>
+              <td>10 月中至 11 月氣候最穩定乾爽、能見度高，山林漸層轉紅，健行體感最舒適；但住宿最搶手！</td>
+              <td>洋蔥式穿法（排汗短袖＋薄長袖＋防風外套）；務必提前 3–6 個月預訂住宿。</td>
+            </tr>
+            <tr>
+              <td><strong>冬季<br/>（12月–2月）</strong></td>
+              <td class="badge-stars">★★★☆☆<br/><span class="tag-pill">冷涼少雨</span></td>
+              <td>早晚 0–5°C<br/>白天 8–13°C</td>
+              <td>降雨量最少、遊客清幽；但日照時間短（約 16:45 天黑），越前峠等高處偶有結霜或薄雪。</td>
+              <td>中層刷毛＋羽絨保暖、毛帽手套、必帶頭燈，且每日需更早出發避免摸黑。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION 5: ACCOMMODATIONS -->
+    <section id="stays">
+      <div class="sec-header">
+        <h2>🏠 6 晚精選住宿總覽表</h2>
+        <span class="sec-tag">完整承襲影片實測好評住宿，依 7 天行程配置</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>入住晚次</th>
+              <th>區域</th>
+              <th>住宿名稱</th>
+              <th>餐食與特色</th>
+              <th>周邊補給與實戰提醒</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Day 1<br/>Day 2</strong><br/>（連住 2 晚）</td>
+              <td>紀伊田邊</td>
+              <td><strong>Hotel Kii Tanabe</strong><br/><a target="_blank" rel="noopener" href="https://maps.app.goo.gl/1tHR4cdWaSZE3huu9" style="color:var(--vermilion);font-size:0.82rem;">📍 Google Maps</a></td>
+              <td>附簡易早餐、房間有浴缸；櫃檯可直接購買中邊路押印帳與領雙朝聖護照。</td>
+              <td>步行至 JR 站約 7 分鐘，周邊有 7-Eleven、Tuboi Sports 登山用品店與多間餐廳。</td>
+            </tr>
+            <tr>
+              <td><strong>Day 3</strong></td>
+              <td>近露王子</td>
+              <td><strong>民宿和合<br/>Minshuku WAGO</strong><br/><a target="_blank" rel="noopener" href="https://maps.app.goo.gl/DbCSD7wQv25gvXnu6" style="color:var(--vermilion);font-size:0.82rem;">📍 Google Maps</a></td>
+              <td>老闆通中英文、熱情好客；<strong>強烈建議預訂含早晚餐＋隔日午餐便當方案</strong>。</td>
+              <td>步行 10 分鐘有 A-Coop 超市（18:00 關）；村內餐廳 17:30 關門，勿太晚抵達。</td>
+            </tr>
+            <tr>
+              <td><strong>Day 4</strong></td>
+              <td>湯之峰溫泉</td>
+              <td><strong>J-Hoppers Kumano Yunomine</strong><br/><a target="_blank" rel="noopener" href="https://maps.app.goo.gl/q73C9XQxhcjKMJcQ6" style="color:var(--vermilion);font-size:0.82rem;">📍 Google Maps</a></td>
+              <td>高 CP 值溫泉青旅，館內有 3 間天然溫泉可泡湯；販售簡單泡麵、餅乾與飲料。</td>
+              <td>周邊無超商與餐廳，請先在本宮大社用餐或買糧；車站走來 7 分鐘無路燈，<strong>務必天黑前抵達</strong>。</td>
+            </tr>
+            <tr>
+              <td><strong>Day 5</strong></td>
+              <td>小口</td>
+              <td><strong>SEN.HAVEN SAKURAI</strong><br/><a target="_blank" rel="noopener" href="https://maps.app.goo.gl/QShw3Rv5cc32C37cA" style="color:var(--vermilion);font-size:0.82rem;">📍 Google Maps</a></td>
+              <td>寬敞日式空間、含晚餐便當、早餐、免費飲品與洗衣機，距 38 號章僅 2 分鐘。</td>
+              <td>小口住宿極搶手；鄰近南方商店（07:00–18:00）與 Kumoma Café，記得補好明日晚餐。</td>
+            </tr>
+            <tr>
+              <td><strong>Day 6</strong></td>
+              <td>那智大門坂</td>
+              <td><strong>花子のいえ</strong><br/><a target="_blank" rel="noopener" href="https://maps.app.goo.gl/dRbftiB4wvHb3s356" style="color:var(--vermilion);font-size:0.82rem;">📍 Google Maps</a></td>
+              <td>獨棟大客廳與獨立雙床，附廚房、泡麵與隔日早餐食材；無印良品備品齊全。</td>
+              <td><strong>周邊無超商、餐廳與販賣機</strong>；33 號章往回走有隱密小徑直下 2 分鐘即達。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION 6: TRANSPORTATION -->
+    <section id="transport">
+      <div class="sec-header">
+        <h2>🚆 交通全攻略（航班 × JR × 紀伊半島巴士）</h2>
+        <span class="sec-tag">公車班次稀少，出發前務必再次核對官網最新時刻表</span>
+      </div>
+
+      <div class="cards-grid-2" style="margin-bottom:1.15rem;">
+        <div class="tip-card">
+          <h3>✈️ 去程與返程幹線交通</h3>
+          <ul>
+            <li><strong>去程航班</strong>：高雄小港（KHH）早班直飛大阪關西機場（KIX），建議選擇上午至中午初抵達的班次（如虎航 IT284、長榮 BR182、亞航 AK170）。</li>
+            <li><strong>機場 → 紀伊田邊</strong>：關西機場搭 <strong>JR 關空快速</strong>至「日根野」（約 12 分鐘免劃位）→ 轉乘 <strong>JR 特急黑潮號（全車指定席）</strong>至「紀伊田邊」（約 1.5 小時）。</li>
+            <li><strong>新宮回程</strong>：Day 7 領完證書後，可從新宮車站搭 JR 特急黑潮號往和歌山／大阪（約 3–4 小時），或往名古屋方向延伸行程。</li>
+          </ul>
+        </div>
+        <div class="tip-card">
+          <h3>🚌 當地公車搭乘與付費規則</h3>
+          <ul>
+            <li><strong>刷卡與付現並行</strong>：多數公車支援西瓜卡（Suica / ICOCA）或感應信用卡（<strong>後門上車嗶卡、前門下車嗶卡</strong>）。</li>
+            <li><strong>現金整理券</strong>：部分路線僅收現金，<strong>後門上車抽整理券、前門下車依螢幕顯示車資投入</strong>；司機旁備有 1000 円換零錢機（不找大鈔）。</li>
+            <li><strong>即時動態查詢</strong>：部分站牌貼有 QR Code 可查公車即時位置；Google Maps 僅依時刻表推算，若顯示車已過站先別慌，掃站牌確認較準。</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>日期</th>
+              <th>起訖點</th>
+              <th>搭乘路線／方式</th>
+              <th>關鍵注意事項</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Day 2</strong></td>
+              <td>紀伊田邊站 → 滝尻／鍛冶屋川口</td>
+              <td>2 號月台 81 / 91 / 95 號巴士</td>
+              <td>已買押印帳且不走 4–5 號章可直接搭到「鍛冶屋川口」。</td>
+            </tr>
+            <tr>
+              <td><strong>Day 2</strong></td>
+              <td>向越 → 稲葉根王子 → 紀伊田邊站</td>
+              <td>90 號巴士（往稻葉根）<br/>80 號巴士（回紀伊田邊）</td>
+              <td>班次較少，建議先查好向越與稻葉根的回程時刻。</td>
+            </tr>
+            <tr>
+              <td><strong>Day 3</strong></td>
+              <td>紀伊田邊站 → 滝尻 / 栗栖川</td>
+              <td>06:16 早班 81 號巴士</td>
+              <td>若 Day 2 已蓋完 5 號章，可直接搭到栗栖川（約 06:57 抵）。</td>
+            </tr>
+            <tr>
+              <td><strong>Day 4</strong></td>
+              <td>大齋原前 → 湯之峰溫泉</td>
+              <td>特急 301 或 80 號巴士</td>
+              <td>公車約 2 小時一班，建議趕 17:59 前班次以免摸黑走山路。</td>
+            </tr>
+            <tr>
+              <td><strong>Day 5</strong></td>
+              <td>湯之峰溫泉 → 請川 / 下地橋</td>
+              <td>06:46 早班公車</td>
+              <td>需超商補給在「請川」下；免補給在「下地橋」下離 41 號章更近。</td>
+            </tr>
+            <tr>
+              <td><strong>Day 5</strong></td>
+              <td>小口 ⇄ 道の駅熊野川（川舟中心）</td>
+              <td>計程車（10–15 分）或 65 號轉 51 號巴士</td>
+              <td>24 號章 17:00 收章，雨天或時間緊迫強烈建議搭計程車往返。</td>
+            </tr>
+            <tr>
+              <td><strong>Day 7</strong></td>
+              <td>市野々小學校前 → 那智 → 港口 → 広角 → 新宮</td>
+              <td>熊野御坊南海巴士串聯</td>
+              <td>串聯 31/30、29、28 號章並進入新宮市區。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION 7: INTERACTIVE GEAR CHECKLIST -->
+    <section id="gear">
+      <div class="sec-header">
+        <h2>🎒 互動式裝備與行李清單</h2>
+        <span class="sec-tag">完整收錄原行程表清單，支援勾選儲存</span>
+      </div>
+
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
+          <strong id="gearProgressText" style="color:var(--forest);">已準備 0 / 0 項裝備</strong>
+          <button class="tool-btn" id="resetGearBtn">↺ 重置清單勾選</button>
+        </div>
+        <div class="progress-bar-wrap">
+          <div class="progress-bar-fill" id="gearProgressBar"></div>
+        </div>
+        <div class="tip-note" style="margin-top:0;">
+          💡 <strong>實測裝備心得</strong>：推薦 <strong>30L 輕量登山包（空重 &lt; 1kg，總負重控制在約 6kg）</strong>、羊毛排汗衣與羊毛襪（連走多天不易發臭）、<strong>迪卡農護膝</strong>、以及一個<strong>隨身小前包</strong>方便隨時拿取押印帳與手機。登山杖因登機限制，可在 Day 1 紀伊田邊 Tuboi Sports 購買短收納款。
+        </div>
+      </div>
+
+      <div class="gear-grid" id="gearGrid"></div>
+    </section>
+
+    <!-- SECTION 8: USEFUL WEBSITES & RESOURCES -->
+    <section id="links">
+      <div class="sec-header">
+        <h2>🔗 相關實用網站與導航資源</h2>
+        <span class="sec-tag">規劃、訂房、查公車、下載真實 GPX 一站齊全</span>
+      </div>
+      <div class="cards-grid-3">
+        <div class="link-card">
+          <h3>🎬 參考影片與個人地圖</h3>
+          <ul class="link-list">
+            <li>
+              <a target="_blank" rel="noopener" href="http://www.youtube.com/watch?v=NNvI7r5bdEU">娜塔莉中邊路全踏破實測影片</a>
+              <span class="link-desc">完整紀錄 41 號章路況、時間與心得</span>
+            </li>
+            <li>
+              <a target="_blank" rel="noopener" href="https://docs.google.com/spreadsheets/d/1IbhDkiZER2uZmpInerVCWlevCRwdCkQPIQqdVGovsXk/edit?usp=sharing">原版熊野古道公開行程試算表</a>
+              <span class="link-desc">原行程細流與行李清單來源</span>
+            </li>
+            <li>
+              <a target="_blank" rel="noopener" href="https://www.google.com/maps/d/u/0/edit?mid=1YStAP8zTo-FZejJi1gsO20d-ACQWmek&usp=sharing">您的 Google My Maps 路線總覽圖</a>
+              <span class="link-desc">建議隱藏直線，保留紅點作為點位清單</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="link-card">
+          <h3>🧭 真實山徑 GPX 與官方地圖</h3>
+          <ul class="link-list">
+            <li>
+              <a target="_blank" rel="noopener" href="https://hiking.biji.co/index.php?q=trail&act=gpx_detail&id=5000307">健行筆記：中邊路全踏破實測 GPX</a>
+              <span class="link-desc">台灣山友實測分段真實軌跡</span>
+            </li>
+            <li>
+              <a target="_blank" rel="noopener" href="https://hiking.biji.co/index.php?q=member&member=630653&act=gpx">健行筆記：中邊路 19 段實測集合</a>
+              <span class="link-desc">細分路段高密度 GPX 下載</span>
+            </li>
+            <li>
+              <a target="_blank" rel="noopener" href="https://www.traileasy.com/trails/kumano-kodo">Traileasy 熊野古道 GPX 規劃器</a>
+              <span class="link-desc">依實際山徑繪製，可自選天數匯出 GPX</span>
+            </li>
+            <li>
+              <a target="_blank" rel="noopener" href="https://www.tb-kumano.jp/cn/kumano-kodo/maps/">田邊市熊野觀光局官方地圖（中文）</a>
+              <span class="link-desc">含水源、廁所、公車站與最新封路公告</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="link-card">
+          <h3>🚆 交通時刻表與朝聖認證</h3>
+          <ul class="link-list">
+            <li>
+              <a target="_blank" rel="noopener" href="https://www.westjr.co.jp/global/tc/howto/train-reservation/receive/">JR West 網路訂票與綠色機台取票教學</a>
+              <span class="link-desc">關西機場領取黑潮號指定席車票必看</span>
+            </li>
+            <li>
+              <a target="_blank" rel="noopener" href="https://www.tb-kumano.jp/en/transport/bus/">熊野觀光局：紀伊半島公車時刻表總匯</a>
+              <span class="link-desc">龍神巴士、明光巴士與熊野御坊南海巴士</span>
+            </li>
+            <li>
+              <a target="_blank" rel="noopener" href="https://www.tb-kumano.jp/en/kumano-kodo/dual-pilgrim/">熊野古道 × 聖雅各 雙朝聖官網</a>
+              <span class="link-desc">雙朝聖護照規則、認證地點與登錄查詢</span>
+            </li>
+            <li>
+              <a target="_blank" rel="noopener" href="https://www.kumano-travel.com/en">KUMANO TRAVEL 官方訂房平台</a>
+              <span class="link-desc">近露、湯之峰、小口、那智民宿與行李托運預約</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p><strong>熊野古道・中邊路全踏破 7 天 6 夜健行手冊</strong>｜高雄小港出發優化版</p>
+    <p style="margin-top:0.3rem;">提醒：公車時刻表、山徑封閉狀況與店家營業時間可能隨時異動，出發前一週請務必再次確認田邊市熊野觀光局官網最新公告。祝您旅途平安、順利完登 41 章！</p>
+  </footer>
+
+  <script>
+    // 1. Day Filter Tabs
+    const dayTabs = document.querySelectorAll('.day-tab');
+    const dayCards = document.querySelectorAll('.day-card');
+    dayTabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        dayTabs.forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        const target = tab.dataset.day;
+        dayCards.forEach(card => {
+          card.style.display = (target === 'all' || card.dataset.dayCard === target) ? 'block' : 'none';
+        });
+      });
+    });
+
+    // 2. Background Opacity Slider & Custom Photo Upload
+    const bgLayer = document.getElementById('kumano-bg');
+    const opacitySlider = document.getElementById('opacitySlider');
+    const uploadBgBtn = document.getElementById('uploadBgBtn');
+    const bgFileInput = document.getElementById('bgFileInput');
+
+    const savedOpacity = localStorage.getItem('kumano_bg_opacity');
+    if (savedOpacity) {
+      opacitySlider.value = savedOpacity;
+      document.documentElement.style.setProperty('--bg-opacity', savedOpacity / 100);
+    }
+
+    opacitySlider.addEventListener('input', (e) => {
+      const val = e.target.value;
+      document.documentElement.style.setProperty('--bg-opacity', val / 100);
+      localStorage.setItem('kumano_bg_opacity', val);
+    });
+
+    uploadBgBtn.addEventListener('click', () => bgFileInput.click());
+    bgFileInput.addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        bgLayer.innerHTML = '';
+        bgLayer.style.backgroundImage = `url("${ev.target.result}")`;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    // 3. Interactive 41-Stamp Tracker
+    const STAMPS = [
+      [1, "稲葉根王子", "Day 2", false],
+      [2, "北郡越", "Day 2", false],
+      [3, "潮見峠", "Day 2", false],
+      [4, "滝尻王子", "Day 2/3", true],
+      [5, "不寝王子", "Day 2/3", true],
+      [6, "高原熊野神社", "Day 3", true],
+      [7, "大門王子", "Day 3", true],
+      [8, "十丈王子", "Day 3", true],
+      [9, "大坂本王子", "Day 3", true],
+      [10, "牛馬童子", "Day 3", true],
+      [11, "近露王子", "Day 3", true],
+      [12, "継桜王子", "Day 4", true],
+      [13, "秀衡桜", "Day 4", true],
+      [14, "蛇形地蔵", "Day 4", true],
+      [15, "湯川王子", "Day 4", true],
+      [16, "猪鼻王子", "Day 4", true],
+      [17, "発心門王子", "Day 4", true],
+      [18, "水呑王子", "Day 4", true],
+      [19, "伏拝王子", "Day 4", true],
+      [20, "祓殿王子", "Day 4", true],
+      [21, "熊野本宮大社", "Day 4", true],
+      [22, "旧社地大斎原", "Day 4", false],
+      [23, "湯峯王子", "Day 4/5", false],
+      [24, "川の古道（川舟中心）", "Day 5", false],
+      [25, "熊野速玉大社", "Day 7", false],
+      [26, "神倉神社", "Day 7", false],
+      [27, "阿須賀神社", "Day 7", false],
+      [28, "高野坂", "Day 7", false],
+      [29, "小狗子峠", "Day 7", false],
+      [30, "浜の宮王子", "Day 7", false],
+      [31, "補陀洛山寺", "Day 7", false],
+      [32, "市野々王子", "Day 7", false],
+      [33, "多富気王子（大門坂）", "Day 6", false],
+      [34, "飛瀧神社（那智御瀧）", "Day 6", false],
+      [35, "熊野那智大社", "Day 6", false],
+      [36, "青岸渡寺", "Day 6", false],
+      [37, "地蔵茶屋跡", "Day 6", false],
+      [38, "小口（大雲取登り口）", "Day 5", false],
+      [39, "小和瀬渡し場跡", "Day 5", false],
+      [40, "石堂茶屋跡", "Day 5", false],
+      [41, "請川", "Day 5", false]
+    ];
+
+    let stampedSet = new Set(JSON.parse(localStorage.getItem('kumano_stamps_v1') || '[]'));
+    const stampGrid = document.getElementById('stampGrid');
+    const stampProgressText = document.getElementById('stampProgressText');
+    const stampProgressBar = document.getElementById('stampProgressBar');
+
+    function renderStamps() {
+      stampGrid.innerHTML = '';
+      STAMPS.forEach(([num, name, day, isDual]) => {
+        const el = document.createElement('div');
+        el.className = 'stamp-item' + (stampedSet.has(num) ? ' stamped' : '');
+        el.innerHTML = `
+          <div class="stamp-num">${String(num).padStart(2, '0')}</div>
+          <div class="stamp-info">
+            <strong>${name}${isDual ? ' ★' : ''}</strong>
+            <span>${day}</span>
+          </div>
+        `;
+        el.addEventListener('click', () => {
+          if (stampedSet.has(num)) stampedSet.delete(num);
+          else stampedSet.add(num);
+          localStorage.setItem('kumano_stamps_v1', JSON.stringify([...stampedSet]));
+          renderStamps();
+        });
+        stampGrid.appendChild(el);
+      });
+      const count = stampedSet.size;
+      stampProgressText.textContent = `已收集 ${count} / 41 枚印章`;
+      stampProgressBar.style.width = `${(count / 41) * 100}%`;
+    }
+    renderStamps();
+
+    document.getElementById('resetStampsBtn').addEventListener('click', () => {
+      if (confirm('確定要清除所有集章紀錄嗎？')) {
+        stampedSet.clear();
+        localStorage.removeItem('kumano_stamps_v1');
+        renderStamps();
+      }
+    });
+
+    // 4. Interactive Gear Checklist
+    const GEAR_DATA = [
+      {
+        cat: "🎒 背包與收納",
+        items: ["登山背包（建議約 30L 輕量款）", "背包防雨套", "小前背包（裝護照／押印帳／手機）", "小夾鏈袋（裝垃圾／濕衣物）", "輕量兩件式或斗篷雨衣"]
+      },
+      {
+        cat: "👕 衣物與鞋襪",
+        items: ["快乾短袖（建議羊毛款 ×n）", "登山長褲（×n）", "登山羊毛襪（×n）", "遮陽／防風帽子", "薄長袖（防曬／保暖）", "防風防水登山外套", "輕羽絨外套（早晚保暖）", "內衣褲（×n）", "輕薄睡衣與小毛巾", "已馴鞋的中高筒登山鞋", "折疊登山杖（或 Day 1 於 Tuboi Sports 購買）", "止汗劑"]
+      },
+      {
+        cat: "🩹 防護與藥品",
+        items: ["護膝（極重要！陡下坡必備）", "OK 蹦與水泡貼", "肌肉痠痛貼布／藥膏", "指甲剪（若需要）", "止痛藥與腸胃藥", "維他命 C 發泡錠／伏冒熱飲", "防蚊液（春夏季節必備）"]
+      },
+      {
+        cat: "🧴 個人與蓋章用品",
+        items: ["牙刷牙膏／洗面乳／沐浴洗髮（部分民宿需自備）", "防曬乳、護唇膏與面紙", "簡易保養品與乳液", "耳塞（青旅必備）", "眼鏡／隱形眼鏡與太陽眼鏡", "御朱印帳（若有收集神社朱印）", "寫吉達印台 Shachihata（自備用，蓋後請擦拭）"]
+      },
+      {
+        cat: "📱 電子與重要文件",
+        items: ["手機與日本 eSIM", "行動電源與充電線", "護照正本", "日幣現金與千元鈔／零錢（公車與小店用）", "頭燈（預防摸黑必備）", "離線地圖與真實 GPX 軌跡（手錶＋手機）"]
+      },
+      {
+        cat: "🍫 飲水與行動糧",
+        items: ["水壺或水袋（至少 1–1.5L 容量）", "電解質粉／鹽錠", "能量棒／羊羹／堅果", "小零食與備用輕食（無超商日備用）"]
+      }
+    ];
+
+    let checkedGear = new Set(JSON.parse(localStorage.getItem('kumano_gear_v1') || '[]'));
+    const gearGrid = document.getElementById('gearGrid');
+    const gearProgressText = document.getElementById('gearProgressText');
+    const gearProgressBar = document.getElementById('gearProgressBar');
+
+    function renderGear() {
+      gearGrid.innerHTML = '';
+      let total = 0;
+      GEAR_DATA.forEach((group, gIdx) => {
+        const card = document.createElement('div');
+        card.className = 'gear-cat';
+        let html = `<h3>${group.cat}</h3><ul class="gear-list">`;
+        group.items.forEach((item, iIdx) => {
+          const key = `g${gIdx}_${iIdx}`;
+          total++;
+          const isChecked = checkedGear.has(key) ? 'checked' : '';
+          html += `<li><label><input type="checkbox" data-key="${key}" ${isChecked} /><span>${item}</span></label></li>`;
+        });
+        html += '</ul>';
+        card.innerHTML = html;
+        gearGrid.appendChild(card);
+      });
+
+      gearGrid.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+        cb.addEventListener('change', (e) => {
+          const k = e.target.dataset.key;
+          if (e.target.checked) checkedGear.add(k);
+          else checkedGear.delete(k);
+          localStorage.setItem('kumano_gear_v1', JSON.stringify([...checkedGear]));
+          updateGearProgress(total);
+        });
+      });
+      updateGearProgress(total);
+    }
+
+    function updateGearProgress(total) {
+      const done = checkedGear.size;
+      gearProgressText.textContent = `已準備 ${done} / ${total} 項裝備`;
+      gearProgressBar.style.width = `${(done / total) * 100}%`;
+    }
+
+    renderGear();
+
+    document.getElementById('resetGearBtn').addEventListener('click', () => {
+      if (confirm('確定要清除裝備清單勾選狀態嗎？')) {
+        checkedGear.clear();
+        localStorage.removeItem('kumano_gear_v1');
+        renderGear();
+      }
+    });
+  </script>
+</body>
+</html>
